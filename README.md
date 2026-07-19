@@ -1,4 +1,4 @@
-# therapy-terminal-clock
+# offday-terminal-clock
 
 This is a personal reference archive and buffer file for myself. I wrote this on a rest day just to clear my head, unwind, and to have fun. It is not meant to be a polished showcase, a library, or anything impressive for anyone else. It is just here so I can look back and remember what I was tinkering with when I needed a break.
 
