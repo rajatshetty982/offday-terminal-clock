@@ -5,6 +5,9 @@ This is a personal reference archive and buffer file for myself. I wrote this on
 ## Note to Self
 The code renders a live terminal analog clock using basic trigonometry. It maps out a circle, groups hands by drawing priority to prevent char masking, and throws in a basic date block near 3 o'clock. 
 
+## Preview
+![Terminal Clock Demo](assets/demo.gif)
+
 ## Quick Compilation Reminders
 Use the script:
 ```bash

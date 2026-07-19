@@ -4,6 +4,7 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#include <sys/ioctl.h>
 
 #define WIDTH 60
 #define HEIGHT 28
@@ -28,7 +29,7 @@ int main() {
 	}
 
 	hide_cursor();
-		clear_terminal();
+	clear_terminal();
 	while (1) {
 		long epoch = time(NULL);
 		clear_terminal();
@@ -65,6 +66,12 @@ void print_clock_circle(long epoch) {
 	int center_x = WIDTH / 2;
 	int radius = RADIUS;
 	float width_scaling = 2.1f;
+
+	struct winsize w;
+	ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
+	int current_term_width = (w.ws_col > 0) ? w.ws_col : 80;
+	int h_pad = (current_term_width - WIDTH) / 2;
+	if (h_pad < 0) h_pad = 0;
 
 	memset(canvas, ' ', sizeof(canvas));
 
@@ -118,7 +125,7 @@ void print_clock_circle(long epoch) {
 	if (x_9 >= 0)
 		canvas[center_y][x_9] = '9';
 
-	// "framed magnifying" calendar slot "[ 19 ]"
+	// "framed magnifying" calendar slot ""
 	int x_date_start = center_x + (int)round(radius * width_scaling) - 7;
 	if (x_date_start + 5 < WIDTH) {
 		canvas[center_y][x_date_start] = '[';
@@ -133,14 +140,15 @@ void print_clock_circle(long epoch) {
 	canvas[center_y][center_x] = 'o';
 
 	for (int y = 0; y < HEIGHT - 3; y++) {
+		printf("%*s", h_pad, "");
 		for (int x = 0; x < WIDTH; x++) {
 			putchar(canvas[y][x]);
 		}
 		putchar('\n');
 	}
 
-	printf("%*sA DUMB WATCH MADE JUST FOR FUN\n", (WIDTH / 2) - 15, "");
-	printf("%*sVERIFICATION: %02d:%02d:%02d\n\n", (WIDTH / 2) - 11, "", hour, min,
+	printf("%*sA DUMB WATCH MADE JUST FOR FUN\n", h_pad + (WIDTH / 2) - 15, "");
+	printf("%*sVERIFICATION: %02d:%02d:%02d\n\n", h_pad + (WIDTH / 2) - 11, "", hour, min,
 		sec);
 }
 
