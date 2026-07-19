@@ -8,7 +8,7 @@ The code renders a live terminal analog clock using basic trigonometry. It maps 
 ## Preview
 ![Terminal Clock Demo](assets/demo.gif)
 
-## Quick Compilation Reminders
+## Quick Compilation
 Use the script:
 ```bash
 chmod +x run.sh
